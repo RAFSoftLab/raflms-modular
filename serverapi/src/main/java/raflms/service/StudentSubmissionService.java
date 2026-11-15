@@ -113,9 +113,16 @@ public class StudentSubmissionService {
         return retVal;
     }
 
-    // RISK-08 fix: prima publicId (UUID) umesto sekvencijalnog Long id-a
-    public String getRepoPathForPublicId(String publicId) {
-        return studSubmissionRepo.findByPublicId(publicId)
+    // TODO: RISK-08 — privremeno zakomentarisano, stari Long id lookup je aktivan
+//    public String getRepoPathForPublicId(String publicId) {
+//        return studSubmissionRepo.findByPublicId(publicId)
+//                .filter(StudentSubmission::isTaskSubmitted)
+//                .map(StudentSubmission::getRepoPath)
+//                .orElse(null);
+//    }
+
+    public String getRepoPathForId(Long id) {
+        return studSubmissionRepo.findById(id)
                 .filter(StudentSubmission::isTaskSubmitted)
                 .map(StudentSubmission::getRepoPath)
                 .orElse(null);

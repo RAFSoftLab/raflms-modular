@@ -16,6 +16,6 @@ public interface StudentSubmissionRepository extends ListCrudRepository<StudentS
     @Query("select s from StudentSubmission s where s.assignment.test.testName = :testName")
     List<StudentSubmission> getSubmissionsForTestName(String testName);
 
-    // RISK-08 fix: lookup po UUID-u za download endpoint
-    Optional<StudentSubmission> findByPublicId(String publicId);
+    // TODO: RISK-08 — privremeno zakomentarisano
+//    Optional<StudentSubmission> findByPublicId(String publicId);
 }

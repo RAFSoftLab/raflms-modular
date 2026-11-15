@@ -199,24 +199,64 @@ public class ProjectFileController {
                 .body(resource);
     }
 
-    // RISK-08 fix: koristi publicId (UUID) umesto sekvencijalnog Long id-a
-    @GetMapping("/download/studentassignment/{publicId}")
-    public ResponseEntity<Resource> downloadStudentAssignment(@PathVariable String publicId) {
-        String filePath = studentSubmissionService.getRepoPathForPublicId(publicId);
+    // TODO: RISK-08 — privremeno zakomentarisano, stari Long id lookup je aktivan
+//    // RISK-08 fix: koristi publicId (UUID) umesto sekvencijalnog Long id-a
+//    @GetMapping("/download/studentassignment/{publicId}")
+//    public ResponseEntity<Resource> downloadStudentAssignment(@PathVariable String publicId) {
+//        String filePath = studentSubmissionService.getRepoPathForPublicId(publicId);
+//        if (filePath == null) {
+//            log.warn("Download studentassignment/{}: submission ne postoji ili nije predana", publicId);
+//            return ResponseEntity.notFound().build();
+//        }
+//        File fileDir = new File(filePath);
+//
+//        if (!fileDir.exists() || !fileDir.isDirectory()) {
+//            log.error("Download studentassignment/{}: direktorijum ne postoji: {}", publicId, filePath);
+//            return ResponseEntity.notFound().build();
+//        }
+//
+//        File[] files = fileDir.listFiles();
+//        if (files == null || files.length == 0) {
+//            log.error("Download studentassignment/{}: direktorijum je prazan ili nije citljiv: {}", publicId, filePath);
+//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+//        }
+//        File file = files[0];
+//
+//        Resource resource;
+//        try {
+//            resource = new InputStreamResource(new FileInputStream(file));
+//        } catch (FileNotFoundException e) {
+//            log.error("Download studentassignment/{}: fajl nije nadjen: {}", publicId, file.getAbsolutePath());
+//            return ResponseEntity.notFound().build();
+//        }
+//
+//        HttpHeaders headers = new HttpHeaders();
+//        headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + file.getName() + "\"");
+//
+//        return ResponseEntity.ok()
+//                .headers(headers)
+//                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+//                .contentLength(file.length())
+//                .body(resource);
+//    }
+
+    @GetMapping("/download/studentassignment/{id}")
+    public ResponseEntity<Resource> downloadStudentAssignment(@PathVariable Long id) {
+        String filePath = studentSubmissionService.getRepoPathForId(id);
         if (filePath == null) {
-            log.warn("Download studentassignment/{}: submission ne postoji ili nije predana", publicId);
+            log.warn("Download studentassignment/{}: submission ne postoji ili nije predana", id);
             return ResponseEntity.notFound().build();
         }
         File fileDir = new File(filePath);
 
         if (!fileDir.exists() || !fileDir.isDirectory()) {
-            log.error("Download studentassignment/{}: direktorijum ne postoji: {}", publicId, filePath);
+            log.error("Download studentassignment/{}: direktorijum ne postoji: {}", id, filePath);
             return ResponseEntity.notFound().build();
         }
 
         File[] files = fileDir.listFiles();
         if (files == null || files.length == 0) {
-            log.error("Download studentassignment/{}: direktorijum je prazan ili nije citljiv: {}", publicId, filePath);
+            log.error("Download studentassignment/{}: direktorijum je prazan ili nije citljiv: {}", id, filePath);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
         File file = files[0];
@@ -225,7 +265,7 @@ public class ProjectFileController {
         try {
             resource = new InputStreamResource(new FileInputStream(file));
         } catch (FileNotFoundException e) {
-            log.error("Download studentassignment/{}: fajl nije nadjen: {}", publicId, file.getAbsolutePath());
+            log.error("Download studentassignment/{}: fajl nije nadjen: {}", id, file.getAbsolutePath());
             return ResponseEntity.notFound().build();
         }
 
