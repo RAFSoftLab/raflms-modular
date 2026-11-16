@@ -16,7 +16,7 @@ class TeacherStubServiceTest {
 
     @Test
     public void testAddTest(){
-        boolean rez = service.addTest("ispitavgustoop", LocalDate.of(2026,9,2),"OOP","ispit");
+        boolean rez = service.addTest("testiranjekol1", LocalDate.of(2026,11,17),"TS","kolokvijum");
         assertTrue(rez);
     }
 
@@ -24,8 +24,8 @@ class TeacherStubServiceTest {
     @Test
     public void testAddAssignment(){
 
-        boolean rez = service.addAssigment( "ispitavgustoop","grupa2","termin",
-                "/home/bojana/Documents/nastava/ООП/ispitavgust/pakovanje/OOP-ispitavgust-grupa2");
+        boolean rez = service.addAssigment( "testiranjekol1","grupa1","termin1",
+                "/home/bojana/Documents/nastava/Testiranje softvera/trgovina");
         assertTrue(rez);
 
 
